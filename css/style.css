@@ -1,0 +1,1189 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+    background: #000;
+    color: white;
+}
+
+
+/* =========================
+   GENERAL SCREEN SETTINGS
+========================= */
+
+.screen {
+
+    width: 100%;
+    height: 100vh;
+
+    display: none;
+
+    opacity:0;
+
+    transition:
+    opacity 1s ease;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.screen.active {
+    display: flex;
+    opacity:1;
+}
+
+
+
+/* =========================
+   STAR WELCOME SCREEN
+========================= */
+
+#welcomeScreen {
+
+    background:
+    radial-gradient(circle at top, #35105f, #05000d);
+
+}
+
+
+.stars {
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:
+    radial-gradient(circle, white 1px, transparent 2px);
+
+    background-size:
+    60px 60px;
+
+    animation:
+    starsMove 25s linear infinite;
+
+    opacity:0.8;
+
+}
+
+
+
+@keyframes starsMove {
+
+    from {
+
+        transform:translateY(0);
+
+    }
+
+
+    to {
+
+        transform:translateY(60px);
+
+    }
+
+}
+
+
+
+.welcome-content {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.welcome-content h1 {
+
+    font-size: 3rem;
+
+    margin-bottom: 20px;
+
+    text-shadow:
+    0 0 15px pink;
+
+}
+
+
+.welcome-content p {
+
+    font-size: 1.2rem;
+
+    margin-bottom: 35px;
+
+}
+
+
+
+button {
+
+    padding: 15px 35px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background:
+    linear-gradient(45deg,#ff4d88,#ff9acb);
+
+    color:white;
+
+    font-size:1rem;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 20px rgba(255,105,180,0.8);
+
+    transition:0.3s;
+
+}
+
+
+button:hover {
+
+    transform:scale(1.08);
+
+}
+
+
+
+/* =========================
+   ENVELOPE ANIMATION
+========================= */
+
+
+#envelopeScreen {
+
+    background:
+    linear-gradient(
+    135deg,
+    #ffafbd,
+    #ffc3a0
+    );
+
+}
+
+
+
+.envelope-container {
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+
+
+.envelope {
+
+    width:280px;
+
+    height:180px;
+
+    background:#fff;
+
+    position:relative;
+
+    border-radius:10px;
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,0.3);
+
+    cursor:pointer;
+
+}
+
+/* =========================
+   ENVELOPE OPENING EFFECT
+========================= */
+
+
+.envelope.open .envelope-flap {
+
+    transform: rotateX(180deg);
+
+}
+
+
+.envelope-flap {
+
+    transform-origin: top;
+
+    transition: 1s ease;
+
+    z-index:3;
+
+}
+
+
+
+.envelope.open .letter {
+
+    transform: translateY(-120px);
+
+}
+
+
+
+.letter {
+
+    transition:1s ease;
+
+    z-index:2;
+
+}
+
+
+
+.envelope-flap {
+
+    position:absolute;
+
+    width:0;
+
+    height:0;
+
+    border-left:
+    140px solid transparent;
+
+    border-right:
+    140px solid transparent;
+
+    border-top:
+    100px solid #ff6f91;
+
+    top:0;
+
+    left:0;
+
+}
+
+
+
+.letter {
+
+    position:absolute;
+
+    width:220px;
+
+    height:120px;
+
+    background:white;
+
+    left:30px;
+
+    top:40px;
+
+    border-radius:5px;
+
+}
+
+
+
+.tap-text {
+
+    margin-top:30px;
+
+    font-size:1.1rem;
+
+}
+/* =========================
+   LOADING MEMORIES SCREEN
+========================= */
+
+
+#loadingScreen {
+
+    background:
+    linear-gradient(
+    135deg,
+    #1a001f,
+    #4a154b
+    );
+
+}
+
+
+
+.loading-container h2 {
+
+    font-size:2.5rem;
+
+    margin-bottom:30px;
+
+}
+
+
+
+.loading-container p {
+
+    margin-top:25px;
+
+    opacity:0.8;
+
+}
+
+
+
+.loader {
+
+    width:120px;
+
+    height:120px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:auto;
+
+}
+
+
+
+.loader-heart {
+
+    font-size:70px;
+
+    animation:
+
+    heartbeat 1.2s infinite;
+
+}
+
+
+
+@keyframes heartbeat {
+
+    0% {
+
+        transform:scale(1);
+
+    }
+
+
+    25% {
+
+        transform:scale(1.2);
+
+    }
+
+
+    40% {
+
+        transform:scale(1);
+
+    }
+
+
+    60% {
+
+        transform:scale(1.15);
+
+    }
+
+
+    100% {
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+
+/* =========================
+   LOVE LETTER SCREEN
+========================= */
+
+
+#letterScreen {
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #fff0f5,
+    #ffc1d9
+    );
+
+    color:#5a0035;
+
+}
+
+
+
+.letter-container {
+
+    width:85%;
+
+    max-width:700px;
+
+    background:
+
+    rgba(255,255,255,0.85);
+
+    padding:40px;
+
+    border-radius:25px;
+
+    box-shadow:
+
+    0 20px 50px rgba(0,0,0,0.2);
+
+}
+
+
+
+.letter-container h2 {
+
+    margin-bottom:25px;
+
+    font-size:2rem;
+
+}
+
+
+
+#loveLetter {
+
+    font-size:1.15rem;
+
+    line-height:2;
+
+    min-height:250px;
+
+    white-space:pre-line;
+
+}
+
+
+
+/* =========================
+   PHOTO SLIDESHOW
+========================= */
+
+
+#photoScreen {
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #120018,
+    #43002d
+    );
+
+}
+
+
+
+.photo-container h2 {
+
+    font-size:2.5rem;
+
+    margin-bottom:30px;
+
+}
+
+
+
+.slideshow {
+
+    width:320px;
+
+    height:420px;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    box-shadow:
+
+    0 0 40px rgba(255,105,180,0.7);
+
+}
+
+
+
+.slideshow img {
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:
+
+    opacity 1s ease;
+
+}
+
+
+
+.memory-text {
+
+    margin-top:25px;
+
+    font-size:1.2rem;
+
+}
+/* =========================
+   RELATIONSHIP TIMER
+========================= */
+
+
+#timerScreen {
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #200020,
+    #70003c
+    );
+
+}
+
+
+
+.timer-container h2 {
+
+    font-size:2.5rem;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.timer-container p {
+
+    margin-bottom:35px;
+
+    font-size:1.2rem;
+
+}
+
+
+
+#relationshipTimer {
+
+    display:flex;
+
+    gap:20px;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+}
+
+
+
+#relationshipTimer div {
+
+    background:
+
+    rgba(255,255,255,0.15);
+
+    padding:25px;
+
+    border-radius:20px;
+
+    min-width:100px;
+
+    backdrop-filter:blur(10px);
+
+}
+
+
+
+#relationshipTimer span {
+
+    display:block;
+
+    font-size:2rem;
+
+    font-weight:bold;
+
+}
+
+
+
+#relationshipTimer small {
+
+    font-size:1rem;
+
+}
+
+
+
+/* =========================
+   HEART SCREEN
+========================= */
+
+
+#heartScreen {
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #ff416c,
+    #ff4b2b
+    );
+
+}
+
+
+
+.big-heart {
+
+    font-size:150px;
+
+    animation:
+
+    heartbeat 1s infinite;
+
+    filter:
+
+    drop-shadow(
+    0 0 25px white
+    );
+
+}
+
+
+
+.heart-container p {
+
+    margin-top:30px;
+
+    font-size:1.5rem;
+
+}
+
+
+
+/* =========================
+   FINAL SCREEN
+========================= */
+
+
+#finalScreen {
+
+    background:
+
+    radial-gradient(
+    circle,
+    #ff8fab,
+    #3a001f
+    );
+
+}
+
+
+
+.final-container {
+
+    width:85%;
+
+    max-width:700px;
+
+}
+
+
+
+.final-container h1 {
+
+    font-size:3rem;
+
+    margin-bottom:30px;
+
+    text-shadow:
+
+    0 0 20px pink;
+
+}
+
+
+
+.final-container p {
+
+    font-size:1.2rem;
+
+    line-height:1.8;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.signature {
+
+    margin-top:40px;
+
+}
+
+
+
+.signature h2 {
+
+    font-size:1.8rem;
+
+}
+
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+
+@media(max-width:600px){
+
+
+    .welcome-content h1 {
+
+        font-size:2.2rem;
+
+    }
+
+
+
+    .letter-container {
+
+        padding:25px;
+
+    }
+
+
+
+    .photo-container h2,
+    .timer-container h2 {
+
+        font-size:2rem;
+
+    }
+
+
+
+    .slideshow {
+
+        width:260px;
+
+        height:350px;
+
+    }
+
+
+
+    .final-container h1 {
+
+        font-size:2.2rem;
+
+    }
+
+
+}
+
+/* =========================
+   ROMANTIC LOVE LETTER FONTS
+========================= */
+
+
+.welcome-content h1,
+.letter-container h2,
+.photo-container h2,
+.timer-container h2,
+.final-container h1,
+.signature h2 {
+
+    font-family: "Great Vibes", cursive;
+
+    font-weight: normal;
+
+}
+
+
+
+#loveLetter {
+
+    font-family: "Dancing Script", cursive;
+
+    font-size: 2rem;
+
+    line-height: 1.9;
+
+}
+
+
+
+.final-container p,
+.heart-container p,
+.memory-text {
+
+    font-family: "Dancing Script", cursive;
+
+    font-size: 1.5rem;
+
+}
+
+/* =========================
+   DREAMY NIGHT SKY
+========================= */
+
+
+#welcomeScreen {
+
+    background:
+
+    radial-gradient(
+    circle at 50% 20%,
+    #4b3b80,
+    #090014 70%
+    );
+
+}
+
+
+
+.moon {
+
+    position:absolute;
+
+    width:180px;
+
+    height:180px;
+
+    background:#fff4c2;
+
+    border-radius:50%;
+
+    top:80px;
+
+    right:100px;
+
+    box-shadow:
+
+    0 0 60px #fff4c2;
+
+    opacity:0.9;
+
+}
+
+
+
+.floating-hearts span {
+
+    position:absolute;
+
+    bottom:-50px;
+
+    font-size:30px;
+
+    animation:
+
+    floatHeart 12s linear infinite;
+
+    opacity:0.8;
+
+}
+
+
+
+.floating-hearts span:nth-child(1){
+
+    left:10%;
+
+    animation-delay:0s;
+
+}
+
+
+.floating-hearts span:nth-child(2){
+
+    left:25%;
+
+    animation-delay:3s;
+
+}
+
+
+.floating-hearts span:nth-child(3){
+
+    left:45%;
+
+    animation-delay:6s;
+
+}
+
+
+.floating-hearts span:nth-child(4){
+
+    left:65%;
+
+    animation-delay:2s;
+
+}
+
+
+.floating-hearts span:nth-child(5){
+
+    left:80%;
+
+    animation-delay:5s;
+
+}
+
+
+.floating-hearts span:nth-child(6){
+
+    left:90%;
+
+    animation-delay:8s;
+
+}
+
+
+
+@keyframes floatHeart {
+
+
+    0% {
+
+        transform:
+        translateY(0)
+        scale(1);
+
+        opacity:0;
+
+    }
+
+
+    20% {
+
+        opacity:1;
+
+    }
+
+
+    100% {
+
+        transform:
+        translateY(-110vh)
+        rotate(360deg)
+        scale(1.5);
+
+        opacity:0;
+
+    }
+
+}
+
+/* =========================
+   GLOBAL FLOATING HEARTS
+========================= */
+
+
+.global-hearts span {
+
+    position:fixed;
+
+    bottom:-50px;
+
+    font-size:30px;
+
+    opacity:0.6;
+
+    z-index:5;
+
+    animation:
+    globalHeartFloat 12s linear infinite;
+
+}
+
+
+
+.global-hearts span:nth-child(1){
+
+    left:5%;
+
+    animation-delay:0s;
+
+}
+
+
+.global-hearts span:nth-child(2){
+
+    left:25%;
+
+    animation-delay:3s;
+
+}
+
+
+.global-hearts span:nth-child(3){
+
+    left:45%;
+
+    animation-delay:6s;
+
+}
+
+
+.global-hearts span:nth-child(4){
+
+    left:65%;
+
+    animation-delay:2s;
+
+}
+
+
+.global-hearts span:nth-child(5){
+
+    left:80%;
+
+    animation-delay:5s;
+
+}
+
+
+.global-hearts span:nth-child(6){
+
+    left:90%;
+
+    animation-delay:8s;
+
+}
+
+
+
+@keyframes globalHeartFloat {
+
+
+    0% {
+
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity:0;
+
+    }
+
+
+    20% {
+
+        opacity:0.8;
+
+    }
+
+
+    100% {
+
+        transform:
+
+        translateY(-120vh)
+        rotate(360deg);
+
+        opacity:0;
+
+    }
+
+
+}
+
+/* =========================
+   FALLING ROSE PETALS
+========================= */
+
+
+.petals::before,
+.petals::after {
+
+    content:"🌹";
+
+    position:fixed;
+
+    top:-50px;
+
+    font-size:25px;
+
+    z-index:6;
+
+    animation:
+    petalsFall 12s linear infinite;
+
+}
+
+
+
+.petals::before {
+
+    left:20%;
+
+    animation-delay:2s;
+
+}
+
+
+
+.petals::after {
+
+    left:70%;
+
+    animation-delay:6s;
+
+}
+
+
+
+@keyframes petalsFall {
+
+
+    0% {
+
+        transform:
+        translateY(-50px)
+        rotate(0deg);
+
+    }
+
+
+    100% {
+
+        transform:
+        translateY(110vh)
+        rotate(360deg);
+
+    }
+
+}
